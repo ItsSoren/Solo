@@ -657,7 +657,7 @@ export function StatsAndSettingsView({
                   onChange={(e) => onUpdateProfile({ dayStartHour: Number(e.target.value) })}
                   className="solo-field font-mono-num"
                 >
-                  {[6, 7, 8, 9, 10].map((h) => (
+                  {[0, 5, 6, 7, 8, 9, 10].map((h) => (
                     <option key={h} value={h}>
                       {String(h).padStart(2, '0')}:00
                     </option>

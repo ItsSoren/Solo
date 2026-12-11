@@ -167,8 +167,8 @@ export function TodayView({
   );
 
   const hours = useMemo(() => {
-    const start = Math.max(5, Math.min(12, dayStartHour));
-    const end = Math.max(start + 6, Math.min(23, dayEndHour));
+    const start = Math.max(0, Math.min(12, dayStartHour));
+    const end = Math.max(start + 1, Math.min(23, dayEndHour));
     return Array.from({ length: end - start + 1 }, (_, i) => start + i);
   }, [dayStartHour, dayEndHour]);
 

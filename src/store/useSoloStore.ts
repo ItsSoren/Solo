@@ -64,8 +64,8 @@ function defaultProfile(): SoloProfile {
     lifeMode: 'all',
     palette: 'opal',
     colorMode: 'light',
-    dayStartHour: 8,
-    dayEndHour: 21,
+    dayStartHour: 0,
+    dayEndHour: 23,
     showCompletedToday: true,
     remindersEnabled: true,
     privateReminders: false,
@@ -378,8 +378,8 @@ export function normalizeIncomingState(raw: unknown): SoloState {
       rawProfile.lifeMode === 'personal' || rawProfile.lifeMode === 'pro' ? rawProfile.lifeMode : 'all',
     palette: inferredPalette,
     colorMode: inferredDark,
-    dayStartHour: typeof rawProfile.dayStartHour === 'number' ? rawProfile.dayStartHour : 8,
-    dayEndHour: typeof rawProfile.dayEndHour === 'number' ? rawProfile.dayEndHour : 21,
+    dayStartHour: typeof rawProfile.dayStartHour === 'number' ? rawProfile.dayStartHour : 0,
+    dayEndHour: typeof rawProfile.dayEndHour === 'number' ? rawProfile.dayEndHour : 23,
     showCompletedToday:
       typeof rawProfile.showCompletedToday === 'boolean' ? rawProfile.showCompletedToday : true,
     remindersEnabled:
