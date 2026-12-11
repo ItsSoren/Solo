@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "solo-shell-v11";
+const CACHE = "solo-shell-v12";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./assets/solo-mark-opal.png"];
 
 self.addEventListener("install", (event) => {

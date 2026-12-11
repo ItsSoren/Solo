@@ -340,7 +340,7 @@ function createInitialSeed(): SoloState {
   ];
 
   return {
-    version: 7,
+    version: 8,
     profile: defaultProfile(),
     tasks,
     notes,
@@ -372,14 +372,19 @@ export function normalizeIncomingState(raw: unknown): SoloState {
           ? 'sage'
           : 'opal';
 
+  const rawVersion = typeof data.version === 'number' ? data.version : 0;
+  const rawStart = typeof rawProfile.dayStartHour === 'number' ? rawProfile.dayStartHour : 0;
+  const rawEnd = typeof rawProfile.dayEndHour === 'number' ? rawProfile.dayEndHour : 23;
+  const isLegacyDefaultHours = rawVersion < 8 && rawStart === 8 && rawEnd === 21;
+
   const profile: SoloProfile = {
     name: typeof rawProfile.name === 'string' ? rawProfile.name : '',
     lifeMode:
       rawProfile.lifeMode === 'personal' || rawProfile.lifeMode === 'pro' ? rawProfile.lifeMode : 'all',
     palette: inferredPalette,
     colorMode: inferredDark,
-    dayStartHour: typeof rawProfile.dayStartHour === 'number' ? rawProfile.dayStartHour : 0,
-    dayEndHour: typeof rawProfile.dayEndHour === 'number' ? rawProfile.dayEndHour : 23,
+    dayStartHour: isLegacyDefaultHours ? 0 : rawStart,
+    dayEndHour: isLegacyDefaultHours ? 23 : rawEnd,
     showCompletedToday:
       typeof rawProfile.showCompletedToday === 'boolean' ? rawProfile.showCompletedToday : true,
     remindersEnabled:
@@ -485,7 +490,7 @@ export function normalizeIncomingState(raw: unknown): SoloState {
     : [];
 
   return {
-    version: 7,
+    version: 8,
     profile,
     tasks,
     notes,
